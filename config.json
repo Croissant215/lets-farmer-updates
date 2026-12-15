@@ -1,0 +1,13 @@
+{
+    "githubRepo":  "Croissant215/lets-farmer-updates",
+    "serverAddress":  "ninth-unneeded.tun.ply.gg:25565",
+    "gistId":  "f88a0eb11af6b309879b4c728b1b3f3c",
+    "gistOwner":  "Croissant215",
+    "gistFile":  "farmer-web-snapshot.json",
+    "modpack":  {
+                    "version":  "1.0.27",
+                    "minecraftVersion":  "1.21.1",
+                    "neoforgeVersion":  "21.1.265",
+                    "modCount":  67
+                }
+}

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Let's Farmer — NeoForge 1.21.1 농사·경제·RPG 서버</title>
+  <meta name="description" content="보호되는 농장 월드의 생활 경제와 레벨 스케일링 야생 RPG가 하나로 이어진 마인크래프트 1.21.1 NeoForge 공식 포털" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V12" /><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8Z" /><path d="M12 12c0-5 4-8 9-8 0 5-3 8-9 8Z" />
+          </svg>
+        </span>
+        <span class="brand-name">Let's Farmer</span>
+        <span class="brand-ver mono" id="nav-pack-ver">1.21.1</span>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#economy">주식 · 랭킹</a>
+        <a href="#markets">거래소 · 땅 매물</a>
+        <a href="#guide">시스템</a>
+        <a href="#connect">접속 방법</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="live-pill" id="header-live-pill">
+          <span class="status-dot" id="header-status-dot"></span>
+          <span id="header-status-text">상태 확인 중</span>
+        </span>
+        <a class="btn btn-header" id="header-download-btn" href="https://github.com/Croissant215/lets-farmer-updates/releases/latest" target="_blank" rel="noopener">
+          런처 다운로드
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Cinematic Hero -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-bg-img" src="./assets/hero-world.jpg" alt="" decoding="async" fetchpriority="high" />
+        <div class="hero-scrim-left"></div>
+        <div class="hero-scrim-bottom"></div>
+        <div class="hero-scrim-top"></div>
+      </div>
+
+      <div class="container hero-stage">
+        <div class="hero-copy">
+          <div class="hero-eyebrow mono">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="hero-spec-meta">NeoForge 1.21.1 · 67종 모드 · 전용 런처</span>
+          </div>
+
+          <h1 class="display-title">
+            Let's Farmer
+          </h1>
+
+          <p class="hero-lead">
+            보호 농장 월드에서 작물·요리·주식·땅 매매로 골드를 모으고,
+            야생에서 장비를 강화해 보스를 잡는 1.21.1 NeoForge 서버.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" id="hero-download-btn" href="https://github.com/Croissant215/lets-farmer-updates/releases/latest" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="hero-download-label">전용 런처 다운로드</span>
+            </a>
+
+            <button type="button" class="btn btn-glass btn-lg addr-copy-btn" id="copy-addr-btn" title="서버 주소 복사">
+              <span class="mono" id="server-address-text">ninth-unneeded.tun.ply.gg:25565</span>
+              <span class="copy-tag" id="copy-addr-tag">복사</span>
+            </button>
+          </div>
+
+          <p class="hero-footnote">Windows 설치파일(.exe) 실행만으로 Java 21 · 모드 67종 · 한글 패치 자동 설치</p>
+        </div>
+
+        <!-- Floating Frosted Glass Telemetry Dock -->
+        <aside class="telemetry-dock" aria-label="실시간 서버 현황">
+          <div class="dock-head">
+            <span class="dock-title">실시간 서버 현황</span>
+            <span class="dock-sync mono" id="snapshot-sync-label">동기화 확인 중</span>
+          </div>
+
+          <div class="dock-grid">
+            <div class="dock-metric">
+              <span class="metric-label">접속 인원</span>
+              <strong class="metric-val mono" id="stat-players">— / 20</strong>
+              <span class="metric-sub" id="stat-latency">서버 상태 확인 중</span>
+            </div>
+            <div class="dock-metric">
+              <span class="metric-label">서버 계절 · 일차</span>
+              <strong class="metric-val" id="stat-season">—</strong>
+              <span class="metric-sub mono" id="stat-day">Day —</span>
+            </div>
+            <div class="dock-metric">
+              <span class="metric-label">농장 영지 · 매물</span>
+              <strong class="metric-val mono" id="stat-lands">—</strong>
+              <span class="metric-sub" id="stat-exchange-count">거래소 —건 등록</span>
+            </div>
+            <div class="dock-metric dock-players-cell">
+              <div class="metric-label-row">
+                <span class="metric-label">현재 접속자</span>
+                <span class="mono metric-count" id="online-count-badge">0명</span>
+              </div>
+              <div class="online-list" id="online-players-list">
+                <div class="empty-inline">서버 기동 시 실시간 접속자와 경제가 자동 연동됩니다</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live Economy & Ranking -->
+    <section class="section" id="economy">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-title">농장 주식 · 총자산 랭킹</h2>
+            <p class="section-desc">3분마다 갱신되는 7종목 시세 · 현금+주식 합산 TOP 20</p>
+          </div>
+          <div class="section-tools">
+            <span class="mono muted small" id="stock-next-update">시세 대기 중</span>
+            <button type="button" class="btn btn-subtle" id="manual-refresh-btn">새로고침</button>
+          </div>
+        </div>
+
+        <div class="news-ribbon spotlight-card" id="stock-news-bar" data-reveal>
+          <span class="news-badge">속보</span>
+          <span class="news-text" id="stock-news-text">서버 스냅샷이 갱신되면 최신 시장 뉴스가 표시됩니다</span>
+        </div>
+
+        <div class="economy-grid">
+          <div class="card spotlight-card stock-panel" data-reveal>
+            <div class="chart-header">
+              <div>
+                <div class="chart-title-row">
+                  <h3 id="chart-stock-name">종목 선택</h3>
+                  <span class="ticker-pill mono" id="chart-stock-ticker">—</span>
+                </div>
+                <span class="muted small" id="chart-stock-sector">농장 주식 최근 24구간 가격 추이</span>
+              </div>
+              <div class="chart-price-box">
+                <strong class="mono chart-price" id="chart-stock-price">— G</strong>
+                <span class="mono delta" id="chart-stock-delta">0.0%</span>
+              </div>
+            </div>
+
+            <div class="chart-stage" id="stock-chart-stage" aria-label="주식 가격 차트">
+              <div class="empty-box">서버 기동 후 주식 스냅샷이 생성되면 시세 차트가 표시됩니다</div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>종목</th>
+                    <th>섹터</th>
+                    <th class="num">현재가</th>
+                    <th class="num">등락</th>
+                  </tr>
+                </thead>
+                <tbody id="stocks-tbody">
+                  <tr><td colspan="4" class="empty-cell">서버 기동 후 주식 시세가 표시됩니다</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card spotlight-card rank-panel" data-reveal>
+            <div class="card-head">
+              <h3>총자산 랭킹 TOP 20</h3>
+              <span class="count-pill mono" id="rank-count">0명</span>
+            </div>
+            <div class="table-wrap rank-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="num">#</th>
+                    <th>플레이어</th>
+                    <th class="num">현금</th>
+                    <th class="num">총자산</th>
+                  </tr>
+                </thead>
+                <tbody id="ranking-tbody">
+                  <tr><td colspan="4" class="empty-cell">랭킹 데이터가 아직 없습니다</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Exchange & Land Listings -->
+    <section class="section" id="markets">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-title">유저 거래소 · 땅 매물</h2>
+            <p class="section-desc">인게임 실시간 등록 매물</p>
+          </div>
+          <div class="segmented-tabs" role="tablist" aria-label="시장 종류">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-market-tab="exchange">
+              아이템 거래소 <span class="tab-count mono" id="tab-exchange-count">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-market-tab="land">
+              농장 부동산 <span class="tab-count mono" id="tab-land-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card spotlight-card" id="market-exchange-panel" data-reveal>
+          <div class="market-toolbar">
+            <div class="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="exchange-search-input" class="search-input" placeholder="아이템 이름 또는 판매자 검색..." autocomplete="off" />
+            </div>
+            <span class="muted small">수수료 5% · 72시간 만료 시 안전 정산함 반환</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>아이템</th>
+                  <th>강화 · 잠재 · 인챈트</th>
+                  <th class="num">수량</th>
+                  <th class="num">가격</th>
+                  <th>판매자</th>
+                  <th class="num">남은 시간</th>
+                </tr>
+              </thead>
+              <tbody id="exchange-tbody">
+                <tr><td colspan="6" class="empty-cell">현재 등록된 거래소 매물이 없습니다</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card spotlight-card hidden" id="market-land-panel" data-reveal>
+          <div class="market-toolbar">
+            <span class="muted small">건축물 그대로 승계 · 매입 시 기존 신뢰 초기화 · 판매 수수료 5%</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>청크 좌표</th>
+                  <th class="num">광장 거리</th>
+                  <th>블록 범위</th>
+                  <th>판매자</th>
+                  <th class="num">매매가</th>
+                </tr>
+              </thead>
+              <tbody id="land-listings-tbody">
+                <tr><td colspan="5" class="empty-cell">현재 등록된 농장 땅 매물이 없습니다</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Bento World Showcase -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-title">주요 시스템</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Featured Artwork Bento Card -->
+          <article class="card bento-card bento-featured spotlight-card" data-reveal>
+            <div class="bento-media" aria-hidden="true">
+              <img src="./assets/rpg-citadel.jpg" alt="" loading="lazy" decoding="async" />
+              <div class="bento-media-scrim"></div>
+            </div>
+            <div class="bento-content">
+              <span class="guide-index mono">01</span>
+              <h3 class="bento-serif">스타포스 · 큐브 · 스탯</h3>
+              <p>사냥으로 레벨과 5대 스탯(근력·지능·체력·민첩·요리)을 올리고, 강화석(+1~+15)과 레드·블루 큐브로 장비를 세팅합니다.</p>
+            </div>
+          </article>
+
+          <!-- Land Bento Card -->
+          <article class="card bento-card bento-land spotlight-card" data-reveal>
+            <div class="bento-content">
+              <span class="guide-index mono">02</span>
+              <h3>보호 농장 · 땅 매매</h3>
+              <p>몬스터·테러 없는 전용 농장 월드. 내 땅·광장 즉시 TP, 반납 시 건물 유지 80% 환급, 유저 간 건물째 매매 지원.</p>
+              <div class="mini-spec-grid">
+                <div class="mini-spec"><span class="mono">16</span><small>최대 보유 청크</small></div>
+                <div class="mini-spec"><span class="mono">3초</span><small>내 땅 · 광장 TP</small></div>
+                <div class="mini-spec"><span class="mono">80%</span><small>반납 환급 · 건물 유지</small></div>
+                <div class="mini-spec"><span class="mono">5%</span><small>유저 매매 수수료</small></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Economy Bento Card -->
+          <article class="card bento-card bento-econ spotlight-card" data-reveal>
+            <div class="bento-content">
+              <span class="guide-index mono">03</span>
+              <h3>요리 · 사계절 · 주식</h3>
+              <p>계절별 작물·요리를 출하하고, 7종목 농장 주식·계좌이체·유저 거래소로 골드를 굴립니다.</p>
+            </div>
+          </article>
+
+          <!-- Frontier Bento Card -->
+          <article class="card bento-card bento-frontier spotlight-card" data-reveal>
+            <div class="bento-content">
+              <span class="guide-index mono">04</span>
+              <h3>티어 사냥터 · 보스 · 웨이 스톤</h3>
+              <p>거리·차원별 정예 몹과 강화 보스가 등장하며 내 레벨 기준 위험도 색상이 표시됩니다. Waystones로 거점을 연결합니다.</p>
+              <div class="tier-ribbon mono">
+                <span class="tier-stop">Lv.1 안전지대</span>
+                <span class="tier-arrow" aria-hidden="true">→</span>
+                <span class="tier-stop">Lv.20+ 심층야생</span>
+                <span class="tier-arrow" aria-hidden="true">→</span>
+                <span class="tier-stop">Lv.40+ 네더·엔드</span>
+                <span class="tier-arrow" aria-hidden="true">→</span>
+                <span class="tier-stop accent">Lv.55+ 보스 레이드</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card spotlight-card keybind-card" data-reveal>
+          <div class="card-head">
+            <h3>단축키</h3>
+            <span class="muted small">충돌 기본 키 8종 자동 정리</span>
+          </div>
+          <div class="keybind-grid">
+            <div class="keybind-item"><kbd>K</kbd><span>농장폰 열기 (상점·내 땅·주식·은행·거래소)</span></div>
+            <div class="keybind-item"><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd><span>RPG 캐릭터·장비 강화·미식 도감 창</span></div>
+            <div class="keybind-item"><kbd>B</kbd><span>장착 가방 열기 (Sophisticated Backpacks)</span></div>
+            <div class="keybind-item"><kbd>N</kbd><span>농장 월드 청크 경계선 표시 전환</span></div>
+            <div class="keybind-item"><kbd>O</kbd><span>키바인드 아틀라스 전체 키맵 확인</span></div>
+            <div class="keybind-item"><kbd>M</kbd><span>아이템 툴팁 탭 전환</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect CTA Section -->
+    <section class="section section-last" id="connect">
+      <div class="container">
+        <div class="connect-panel spotlight-card" data-reveal>
+          <div class="connect-left">
+            <h2 class="section-title">접속 방법</h2>
+            <ol class="step-list">
+              <li><span class="step-num mono">1</span><span><strong>전용 런처</strong>(<code id="connect-exe-name">LetsFarmer-Launcher-Setup.exe</code>) 다운로드 후 실행</span></li>
+              <li><span class="step-num mono">2</span><span>마인크래프트 계정 로그인 → Java 21 · 모드 67종 · 한글 패치 자동 설치</span></li>
+              <li><span class="step-num mono">3</span><span>멀티플레이어에서 <strong>Let's Farmer 공식 서버</strong> 입장</span></li>
+            </ol>
+          </div>
+          <div class="connect-right">
+            <span class="metric-label">공식 서버 주소</span>
+            <div class="addr-box mono" id="connect-addr">ninth-unneeded.tun.ply.gg:25565</div>
+            <a class="btn btn-primary btn-block" id="connect-download-btn" href="https://github.com/Croissant215/lets-farmer-updates/releases/latest" target="_blank" rel="noopener">
+              최신 런처 받기
+            </a>
+            <a class="text-link" id="connect-releases-link" href="https://github.com/Croissant215/lets-farmer-updates/releases" target="_blank" rel="noopener">
+              GitHub 릴리스 전체 내역 보기 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Let's Farmer · Minecraft 1.21.1 NeoForge</span>
+      <span class="mono muted" id="footer-build-meta">Live Snapshot Portal</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
